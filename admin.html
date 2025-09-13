@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Admin Login</title>
+	<style>
+		body {
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			height: 100vh;
+			margin: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: 'Segoe UI', Arial, sans-serif;
+		}
+		.login-container {
+			background: #fff;
+			padding: 2.5rem 2.5rem 2rem 2.5rem;
+			border-radius: 22px;
+			box-shadow: 0 10px 40px rgba(102,126,234,0.18);
+			width: 370px;
+			text-align: center;
+			position: relative;
+		}
+		.login-container h2 {
+			margin-bottom: 1.1rem;
+			color: #232526;
+			font-size: 2rem;
+			font-weight: 600;
+			letter-spacing: 1px;
+		}
+		.person-icon {
+			display: block;
+			margin: 0 auto 1.2rem auto;
+			width: 70px;
+			height: 70px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, #667eea 60%, #764ba2 100%);
+			box-shadow: 0 4px 16px rgba(102,126,234,0.15);
+			padding: 10px;
+		}
+		.person-icon img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+		.input-group {
+			margin-bottom: 1.2rem;
+			text-align: left;
+		}
+		.input-group label {
+			display: block;
+			margin-bottom: 0.4rem;
+			color: #667eea;
+		}
+		.input-group input {
+			width: 100%;
+			padding: 0.6rem;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+			font-size: 1rem;
+		}
+		.login-btn {
+			width: 100%;
+			padding: 0.7rem;
+			background: linear-gradient(90deg, #667eea, #764ba2);
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			font-size: 1.1rem;
+			cursor: pointer;
+			transition: background 0.3s;
+		}
+		.login-btn:hover {
+			background: linear-gradient(90deg, #764ba2, #667eea);
+		}
+		.error {
+			color: #e74c3c;
+			margin-bottom: 1rem;
+		}
+		.success {
+			color: #27ae60;
+			margin-bottom: 1rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="login-container">
+		<h2>Admin Login</h2>
+		<span class="person-icon">
+			<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Person Icon" />
+		</span>
+		<div id="message"></div>
+		<form id="loginForm" autocomplete="off">
+			<div class="input-group">
+				<label for="username">Username</label>
+				<input type="text" id="username" name="username" placeholder="Enter username (starts with ADM)" required>
+			</div>
+			<div class="input-group">
+				<label for="password">Password</label>
+				<input type="password" id="password" name="password" placeholder="Enter password" required>
+			</div>
+			<button type="submit" class="login-btn">Login</button>
+		</form>
+	</div>
+	<script>
+		const loginForm = document.getElementById('loginForm');
+		const messageDiv = document.getElementById('message');
+		loginForm.addEventListener('submit', function(e) {
+			e.preventDefault();
+			const username = document.getElementById('username').value.trim();
+			const password = document.getElementById('password').value;
+			messageDiv.innerHTML = '';
+			if (!username.startsWith('ADM')) {
+				messageDiv.innerHTML = '<div class="error">Username must start with "ADM".</div>';
+				return;
+			}
+			if (password !== 'ADMIN123') {
+				messageDiv.innerHTML = '<div class="error">Incorrect password.</div>';
+				return;
+			}
+			messageDiv.innerHTML = '<div class="success">Login successful! Redirecting to dashboard...</div>';
+			setTimeout(function() {
+				window.location.href = 'dashboard.htm';
+			}, 1200);
+		});
+	</script>
+</body>
+</html>
